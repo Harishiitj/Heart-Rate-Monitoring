@@ -1,0 +1,411 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: µVision V5.39.0.0
+Copyright (C) 2023 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: Harish Gehlot, Student, LIC=----
+ 
+Tool Versions:
+Toolchain:       MDK-Lite  Version: 5.39.0.0
+Toolchain Path:  C:\Keil_v5\ARM\ARMCLANG\Bin
+C Compiler:      ArmClang.exe V6.21
+Assembler:       Armasm.exe V6.21
+Linker/Locator:  ArmLink.exe V6.21
+Library Manager: ArmAr.exe V6.21
+Hex Converter:   FromElf.exe V6.21
+CPU DLL:         SARMCM3.DLL V5.39.0.0
+Dialog DLL:      DCM.DLL V1.17.5.0
+Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.2.0.0
+Dialog DLL:      TCM.DLL V1.56.4.0
+ 
+<h2>Project:</h2>
+C:\Users\hp\OneDrive\Documents\AssignmentSem6\EmbeddedSystems\ProjectNew\HRMonitor.uvprojx
+Project File Date:  04/28/2025
+
+<h2>Output:</h2>
+*** Using Compiler 'V6.21', folder: 'C:\Keil_v5\ARM\ARMCLANG\Bin'
+Rebuild target 'Target 1'
+usart_functions.c(11): warning: implicit conversion changes signedness: 'int' to 'uint32_t' (aka 'unsigned int') [-Wsign-conversion]
+   11 |     GPIOA->MODER &= ~((3 << (2 * 9)) | (3 << (2 * 10))); // Clear mode
+      |                  ~~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+usart_functions.c(15): warning: implicit conversion changes signedness: 'int' to 'uint32_t' (aka 'unsigned int') [-Wsign-conversion]
+   15 |     GPIOA->AFR[1] &= ~((0xF << (4 * 1)) | (0xF << (4 * 2))); // Clear
+      |                   ~~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+usart_functions.c(24): warning: implicit conversion changes signedness: 'int' to 'uint32_t' (aka 'unsigned int') [-Wsign-conversion]
+   24 |                 USART1->CR1 &= ~(1<<12);
+      |                             ~~ ^~~~~~~~
+usart_functions.c(15): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   15 |     GPIOA->AFR[1] &= ~((0xF << (4 * 1)) | (0xF << (4 * 2))); // Clear
+      |     ^~~~~~~~~~
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include\stm32f429xx.h(1249): note: expanded from macro 'GPIOA'
+ 1249 | #define GPIOA               ((GPIO_TypeDef *) GPIOA_BASE)
+      |                             ^
+usart_functions.c(16): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   16 |     GPIOA->AFR[1] |= (7 << (4 * 1)) | (7 << (4 * 2));        // AF7
+      |     ^~~~~~~~~~
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include\stm32f429xx.h(1249): note: expanded from macro 'GPIOA'
+ 1249 | #define GPIOA               ((GPIO_TypeDef *) GPIOA_BASE)
+      |                             ^
+usart_functions.c(45): warning: unsafe pointer arithmetic [-Wunsafe-buffer-usage]
+   45 |         USART1_SendChar(*str++);
+      |                          ^~~
+6 warnings generated.
+compiling usart_functions.c...
+lcd.c(4): warning: In file included from...
+./RccConfig.h(14): warning: In file included from...
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include\stm32f4xx.h(11): warning: invalid UTF-8 in comment [-Winvalid-utf8]
+   11 |   *              - To use or not the peripheral<92>s drivers in application code(i.e. 
+      |                                                ^
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include\stm32f4xx.h(12): warning: invalid UTF-8 in comment [-Winvalid-utf8]
+   12 |   *                code will be based on direct access to peripheral<92>s registers 
+      |                                                                     ^
+lcd.c(5): warning: In file included from...
+./i2c_functions.h(40): warning: no newline at end of file [-Wnewline-eof]
+   40 | // -----------------------------------------------------------------------------------------------------
+      |                                                                                                         ^
+lcd.c(17): warning: mixing declarations and code is incompatible with standards before C99 [-Wdeclaration-after-statement]
+   17 |         char data_u, data_l;
+      |              ^
+lcd.c(41): warning: mixing declarations and code is incompatible with standards before C99 [-Wdeclaration-after-statement]
+   41 |         char data_u, data_l;
+      |              ^
+lcd.c(130): warning: implicit conversion loses integer precision: 'int' to 'uint8_t' (aka 'unsigned char') [-Wimplicit-int-conversion]
+  130 |     DISPLAY_WRITE_COMMAND (0x4E,col);
+      |     ~~~~~~~~~~~~~~~~~~~~~       ^~~
+lcd.c(22): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   22 |         data_t[1] = data_u|0x08;                                                                                                                                                                                                                // en=0, rs=0
+      |         ^~~~~~
+lcd.c(23): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   23 |         data_t[2] = data_l|0x0C;                                                                                                                                                                                                                // en=1, rs=0
+      |         ^~~~~~
+lcd.c(24): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   24 |         data_t[3] = data_l|0x08;                                                                                                                                                                                                                // en=0, rs=0
+      |         ^~~~~~
+lcd.c(46): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   46 |         data_t[1] = data_u|0x09;                                                                                                                                                                                                                // en=0, rs=1
+      |         ^~~~~~
+lcd.c(47): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   47 |         data_t[2] = data_l|0x0D;                                                                                                                                                                                                                // en=1, rs=1
+      |         ^~~~~~
+lcd.c(48): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   48 |         data_t[3] = data_l|0x09;                                                                                                                                                                                                                // en=0, rs=1
+      |         ^~~~~~
+lcd.c(91): warning: unsafe pointer arithmetic [-Wunsafe-buffer-usage]
+   91 |         while (*str) DISPLAY_WRITE_DATA (0x4E,*str++);
+      |                                                ^~~
+13 warnings generated.
+compiling lcd.c...
+max30100.c(1): warning: In file included from...
+./i2c_functions.h(40): warning: no newline at end of file [-Wnewline-eof]
+   40 | // -----------------------------------------------------------------------------------------------------
+      |                                                                                                         ^
+max30100.c(20): warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   20 | void MAX30100_Init() {
+      |                   ^
+      |                    void
+max30100.c(56): warning: implicit conversion loses integer precision: 'int' to 'uint16_t' (aka 'unsigned short') [-Wimplicit-int-conversion]
+   56 |     *ir  = ((uint16_t)fifo_data[0] << 8) | fifo_data[1];
+      |          ~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+max30100.c(57): warning: implicit conversion loses integer precision: 'int' to 'uint16_t' (aka 'unsigned short') [-Wimplicit-int-conversion]
+   57 |     *red = ((uint16_t)fifo_data[2] << 8) | fifo_data[3];
+      |          ~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+max30100.c(58): warning: no newline at end of file [-Wnewline-eof]
+   58 | }
+      |  ^
+max30100.c(56): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   56 |     *ir  = ((uint16_t)fifo_data[0] << 8) | fifo_data[1];
+      |                                            ^~~~~~~~~
+max30100.c(57): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   57 |     *red = ((uint16_t)fifo_data[2] << 8) | fifo_data[3];
+      |                       ^~~~~~~~~
+max30100.c(57): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   57 |     *red = ((uint16_t)fifo_data[2] << 8) | fifo_data[3];
+      |                                            ^~~~~~~~~
+8 warnings generated.
+compiling max30100.c...
+RTE/Device/STM32F429ZGTx/system_stm32f4xx.c(49): warning: In file included from...
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include\stm32f4xx.h(11): warning: invalid UTF-8 in comment [-Winvalid-utf8]
+   11 |   *              - To use or not the peripheral<92>s drivers in application code(i.e. 
+      |                                                ^
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include\stm32f4xx.h(12): warning: invalid UTF-8 in comment [-Winvalid-utf8]
+   12 |   *                code will be based on direct access to peripheral<92>s registers 
+      |                                                                     ^
+RTE/Device/STM32F429ZGTx/system_stm32f4xx.c(264): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  264 |   tmp = AHBPrescTable[((RCC->CFGR & RCC_CFGR_HPRE) >> 4)];
+      |         ^~~~~~~~~~~~~
+3 warnings generated.
+compiling system_stm32f4xx.c...
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/ARM_Compiler/1.7.2/Source/retarget_io.c(409): warning: invalid UTF-8 in comment [-Winvalid-utf8]
+  409 |   \return    The return value is <96>1 if an error occurs.
+      |                                  ^
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/ARM_Compiler/1.7.2/Source/retarget_io.c(516): warning: unsafe pointer arithmetic [-Wunsafe-buffer-usage]
+  516 |         ch = *buf++;
+      |               ^~~
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/ARM_Compiler/1.7.2/Source/retarget_io.c(527): warning: unsafe pointer arithmetic [-Wunsafe-buffer-usage]
+  527 |         ch = *buf++;
+      |               ^~~
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/ARM_Compiler/1.7.2/Source/retarget_io.c(593): warning: unsafe pointer arithmetic [-Wunsafe-buffer-usage]
+  593 |       *buf++ = (uint8_t)ch;
+      |        ^~~
+4 warnings generated.
+compiling retarget_io.c...
+RccConfig.c(34): warning: In file included from...
+./RccConfig.h(14): warning: In file included from...
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include\stm32f4xx.h(11): warning: invalid UTF-8 in comment [-Winvalid-utf8]
+   11 |   *              - To use or not the peripheral<92>s drivers in application code(i.e. 
+      |                                                ^
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include\stm32f4xx.h(12): warning: invalid UTF-8 in comment [-Winvalid-utf8]
+   12 |   *                code will be based on direct access to peripheral<92>s registers 
+      |                                                                     ^
+2 warnings generated.
+compiling RccConfig.c...
+utils.c(18): warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+   18 |         output[i] = sum / count;
+      |                         ~ ^~~~~
+utils.c(51): warning: implicit conversion when assigning computation result loses floating-point precision: 'double' to 'float' [-Wimplicit-float-conversion]
+   51 |         total_interval += (peaks[i] - peaks[i - 1]) * (1.0 / SAMPLE_RATE_HZ);
+      |                        ~~ ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+utils.c(54): warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+   54 |     float avg_period = total_interval / (peak_count - 1);
+      |                                       ~  ~~~~~~~~~~~^~~
+utils.c(55): warning: implicit conversion loses floating-point precision: 'double' to 'float' [-Wimplicit-float-conversion]
+   55 |     float heart_rate = 60.0 / avg_period;
+      |           ~~~~~~~~~~   ~~~~~^~~~~~~~~~~~
+utils.c(55): warning: implicit conversion increases floating-point precision: 'float' to 'double' [-Wdouble-promotion]
+   55 |     float heart_rate = 60.0 / avg_period;
+      |                             ~ ^~~~~~~~~~
+utils.c(49): warning: mixing declarations and code is incompatible with standards before C99 [-Wdeclaration-after-statement]
+   49 |     float total_interval = 0;
+      |           ^
+utils.c(14): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   14 |                 sum += input[idx];
+      |                        ^~~~~
+utils.c(18): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   18 |         output[i] = sum / count;
+      |         ^~~~~~
+utils.c(26): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   26 |         if (data[i] > threshold &&
+      |             ^~~~
+utils.c(27): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   27 |             data[i] > data[i - 1] &&
+      |             ^~~~
+utils.c(27): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   27 |             data[i] > data[i - 1] &&
+      |                       ^~~~
+utils.c(28): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   28 |             data[i] > data[i + 1] &&
+      |             ^~~~
+utils.c(28): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   28 |             data[i] > data[i + 1] &&
+      |                       ^~~~
+utils.c(29): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   29 |             (peak_count == 0 || (i - peak_indices[peak_count - 1]) >= min_interval)) {
+      |                                      ^~~~~~~~~~~~
+utils.c(30): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   30 |             peak_indices[peak_count++] = i;
+      |             ^~~~~~~~~~~~
+utils.c(51): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   51 |         total_interval += (peaks[i] - peaks[i - 1]) * (1.0 / SAMPLE_RATE_HZ);
+      |                            ^~~~~
+utils.c(51): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   51 |         total_interval += (peaks[i] - peaks[i - 1]) * (1.0 / SAMPLE_RATE_HZ);
+      |                                       ^~~~~
+17 warnings generated.
+compiling utils.c...
+assembling startup_stm32f429xx.s...
+Main.c(2): warning: In file included from...
+./i2c_functions.h(40): warning: no newline at end of file [-Wnewline-eof]
+   40 | // -----------------------------------------------------------------------------------------------------
+      |                                                                                                         ^
+Main.c(5): warning: In file included from...
+./RccConfig.h(14): warning: In file included from...
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include\stm32f4xx.h(11): warning: invalid UTF-8 in comment [-Winvalid-utf8]
+   11 |   *              - To use or not the peripheral<92>s drivers in application code(i.e. 
+      |                                                ^
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include\stm32f4xx.h(12): warning: invalid UTF-8 in comment [-Winvalid-utf8]
+   12 |   *                code will be based on direct access to peripheral<92>s registers 
+      |                                                                     ^
+Main.c(17): warning: no previous extern declaration for non-static variable 'heart_rate' [-Wmissing-variable-declarations]
+   17 | float heart_rate = 0.00;
+      |       ^
+Main.c(17): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+   17 | float heart_rate = 0.00;
+      | ^
+Main.c(22): warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   22 | int main(){
+      |         ^
+      |          void
+Main.c(48): warning: implicit conversion increases floating-point precision: 'float' to 'double' [-Wdouble-promotion]
+   48 |                         sprintf(uart_line, "Heart Rate : %.2fbpm\r\n",heart_rate);
+      |                         ~~~~~~~                                       ^~~~~~~~~~
+Main.c(31): warning: mixing declarations and code is incompatible with standards before C99 [-Wdeclaration-after-statement]
+   31 |         uint8_t sensor_data[4];
+      |                 ^
+Main.c(14): warning: no previous extern declaration for non-static variable 'ir_buffer' [-Wmissing-variable-declarations]
+   14 | uint16_t ir_buffer[SAMPLE_COUNT];
+      |          ^
+Main.c(14): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+   14 | uint16_t ir_buffer[SAMPLE_COUNT];
+      | ^
+Main.c(15): warning: no previous extern declaration for non-static variable 'red_buffer' [-Wmissing-variable-declarations]
+   15 | uint16_t red_buffer[SAMPLE_COUNT];
+      |          ^
+Main.c(15): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+   15 | uint16_t red_buffer[SAMPLE_COUNT];
+      | ^
+Main.c(16): warning: no previous extern declaration for non-static variable 'fifo_data' [-Wmissing-variable-declarations]
+   16 | uint8_t fifo_data[4];
+      |         ^
+Main.c(16): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+   16 | uint8_t fifo_data[4];
+      | ^
+Main.c(19): warning: no previous extern declaration for non-static variable 'uart_line' [-Wmissing-variable-declarations]
+   19 | char uart_line[64];
+      |      ^
+Main.c(19): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+   19 | char uart_line[64];
+      | ^
+Main.c(42): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   42 |                                         ir_buffer[index] = ir;
+      |                                         ^~~~~~~~~
+Main.c(43): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   43 |                                         red_buffer[index] = red;
+      |                                         ^~~~~~~~~~
+13 warnings generated.
+compiling Main.c...
+i2c_functions.c(10): warning: In file included from...
+./i2c_functions.h(40): warning: no newline at end of file [-Wnewline-eof]
+   40 | // -----------------------------------------------------------------------------------------------------
+      |                                                                                                         ^
+i2c_functions.c(11): warning: In file included from...
+./RccConfig.h(14): warning: In file included from...
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include\stm32f4xx.h(11): warning: invalid UTF-8 in comment [-Winvalid-utf8]
+   11 |   *              - To use or not the peripheral<92>s drivers in application code(i.e. 
+      |                                                ^
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include\stm32f4xx.h(12): warning: invalid UTF-8 in comment [-Winvalid-utf8]
+   12 |   *                code will be based on direct access to peripheral<92>s registers 
+      |                                                                     ^
+i2c_functions.c(42): warning: implicit conversion changes signedness: 'int' to 'uint32_t' (aka 'unsigned int') [-Wsign-conversion]
+   42 |         I2C1->CR1 &= ~(1<<15);                                                                                  // Reseting CR1
+      |                   ~~ ^~~~~~~~
+i2c_functions.c(89): warning: implicit conversion loses integer precision: 'uint32_t' (aka 'unsigned int') to 'uint8_t' (aka 'unsigned char') [-Wimplicit-int-conversion]
+   89 |         uint8_t temp = I2C1->SR1 | I2C1->SR2;                                   // Clear the ADDR by reading SR1 & SR2 (Manual)
+      |                 ~~~~   ~~~~~~~~~~^~~~~~~~~~~
+i2c_functions.c(89): warning: mixing declarations and code is incompatible with standards before C99 [-Wdeclaration-after-statement]
+   89 |         uint8_t temp = I2C1->SR1 | I2C1->SR2;                                   // Clear the ADDR by reading SR1 & SR2 (Manual)
+      |                 ^
+i2c_functions.c(89): warning: unused variable 'temp' [-Wunused-variable]
+   89 |         uint8_t temp = I2C1->SR1 | I2C1->SR2;                                   // Clear the ADDR by reading SR1 & SR2 (Manual)
+      |                 ^~~~
+i2c_functions.c(139): warning: implicit conversion loses integer precision: 'volatile uint32_t' (aka 'volatile unsigned int') to 'uint8_t' (aka 'unsigned char') [-Wimplicit-int-conversion]
+  139 |                 buffer[size-remaining] = I2C1->DR;                      // Read the data from the DR -> DATA REGISTER
+      |                                        ~ ~~~~~~^~
+i2c_functions.c(151): warning: implicit conversion loses integer precision: 'volatile uint32_t' (aka 'volatile unsigned int') to 'uint8_t' (aka 'unsigned char') [-Wimplicit-int-conversion]
+  151 |                         *buffer++ = I2C1->DR;           // Read the data from the DR -> DATA REGISTER                   
+      |                                   ~ ~~~~~~^~
+i2c_functions.c(162): warning: implicit conversion loses integer precision: 'volatile uint32_t' (aka 'volatile unsigned int') to 'uint8_t' (aka 'unsigned char') [-Wimplicit-int-conversion]
+  162 |                 *buffer++ = I2C1->DR;                   // Read the data from the DR -> DATA REGISTER   
+      |                           ~ ~~~~~~^~
+i2c_functions.c(163): warning: implicit conversion changes signedness: 'int' to 'uint32_t' (aka 'unsigned int') [-Wsign-conversion]
+  163 |                 I2C1->CR1 &= ~(1<<10);                                                                          // Send NACK (or disbale the ACK bit) 
+      |                           ~~ ^~~~~~~~
+i2c_functions.c(173): warning: implicit conversion loses integer precision: 'volatile uint32_t' (aka 'volatile unsigned int') to 'uint8_t' (aka 'unsigned char') [-Wimplicit-int-conversion]
+  173 |                 *buffer = I2C1->DR;                     // Read the data from the DR -> DATA REGISTER   
+      |                         ~ ~~~~~~^~
+i2c_functions.c(195): warning: implicit conversion changes signedness: 'int' to 'uint32_t' (aka 'unsigned int') [-Wsign-conversion]
+  195 |         USART1->CR1 &= ~(1<<12); 
+      |                     ~~ ^~~~~~~~
+i2c_functions.c(267): warning: no newline at end of file [-Wnewline-eof]
+  267 | // ----------------------------------------------------------------------------------------------
+      |                                                                                                  ^
+i2c_functions.c(33): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   33 |         GPIOB->AFR[1] |= (4<<0) | (4<<4);                                       // Selecting AF4 for PB8 & PB9
+      |         ^~~~~~~~~~
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f429xx.h(1250): note: expanded from macro 'GPIOB'
+ 1250 | #define GPIOB               ((GPIO_TypeDef *) GPIOB_BASE)
+      |                             ^
+i2c_functions.c(117): warning: unsafe pointer arithmetic [-Wunsafe-buffer-usage]
+  117 |                 I2C1->DR = (uint32_t )*data++;                                          // Write the Data into DR (Data Register) (OAT)
+      |                                        ^~~~
+i2c_functions.c(139): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  139 |                 buffer[size-remaining] = I2C1->DR;                      // Read the data from the DR -> DATA REGISTER
+      |                 ^~~~~~
+i2c_functions.c(151): warning: unsafe pointer arithmetic [-Wunsafe-buffer-usage]
+  151 |                         *buffer++ = I2C1->DR;           // Read the data from the DR -> DATA REGISTER                   
+      |                          ^~~~~~
+i2c_functions.c(162): warning: unsafe pointer arithmetic [-Wunsafe-buffer-usage]
+  162 |                 *buffer++ = I2C1->DR;                   // Read the data from the DR -> DATA REGISTER   
+      |                  ^~~~~~
+i2c_functions.c(191): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  191 |         GPIOA->AFR[1] |= (7<<4);  
+      |         ^~~~~~~~~~
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f429xx.h(1249): note: expanded from macro 'GPIOA'
+ 1249 | #define GPIOA               ((GPIO_TypeDef *) GPIOA_BASE)
+      |                             ^
+i2c_functions.c(192): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  192 |         GPIOA->AFR[1] |= (7<<8);
+      |         ^~~~~~~~~~
+C:/Users/hp/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f429xx.h(1249): note: expanded from macro 'GPIOA'
+ 1249 | #define GPIOA               ((GPIO_TypeDef *) GPIOA_BASE)
+      |                             ^
+i2c_functions.c(222): warning: unsafe pointer arithmetic [-Wunsafe-buffer-usage]
+  222 |         while (*string) Display_SendChar(*string++);
+      |                                           ^~~~~~
+22 warnings generated.
+compiling i2c_functions.c...
+linking...
+Program Size: Code=12264 RO-data=1044 RW-data=0 ZI-data=2904  
+".\Objects\HRMonitor.axf" - 0 Error(s), 88 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                https://www.keil.com/pack/ARM.CMSIS.6.1.0.pack
+                ARM::CMSIS@6.1.0
+                CMSIS (Common Microcontroller Software Interface Standard)
+   * Component: CORE Version: 6.1.0
+
+Package Vendor: Keil
+                https://www.keil.com/pack/Keil.ARM_Compiler.1.7.2.pack
+                Keil::ARM_Compiler@1.7.2
+                Keil ARM Compiler extensions for ARM Compiler 5 and ARM Compiler 6
+   * Component: STDERR Variant: ITM Version: 1.2.0
+   * Component: STDIN Variant: ITM Version: 1.2.0
+   * Component: STDOUT Variant: ITM Version: 1.2.0
+
+Package Vendor: Keil
+                http://www.keil.com/pack/Keil.STM32F4xx_DFP.2.16.0.pack
+                Keil::STM32F4xx_DFP@2.16.0
+                STMicroelectronics STM32F4 Series Device Support, Drivers and Examples
+   * Component: Startup Version: 2.6.3
+
+<h2>Collection of Component include folders:</h2>
+  ./RTE/_Target_1
+  C:/Users/hp/AppData/Local/Arm/Packs/ARM/CMSIS/6.1.0/CMSIS/Core/Include
+  C:/Users/hp/AppData/Local/Arm/Packs/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE@6.1.0
+
+   * Component: Keil::Compiler&ARM Compiler:I/O:STDERR&ITM@1.2.0
+      Source file:   Source/retarget_io.c
+
+   * Component: Keil::Compiler&ARM Compiler:I/O:STDIN&ITM@1.2.0
+      Source file:   Source/retarget_io.c
+
+   * Component: Keil::Compiler&ARM Compiler:I/O:STDOUT&ITM@1.2.0
+      Source file:   Source/retarget_io.c
+
+   * Component: Keil::Device:Startup@2.6.3
+      Source file:   MDK/Device/Source/ARM/STM32F42xxx_43xxx_OPT.s
+      Source file:   MDK/Device/Source/ARM/STM32F4xx_OTP.s
+      Include file:  Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
+      Source file:   Drivers/CMSIS/Device/ST/STM32F4xx/Source/Templates/arm/startup_stm32f429xx.s
+      Source file:   Drivers/CMSIS/Device/ST/STM32F4xx/Source/Templates/system_stm32f4xx.c
+Build Time Elapsed:  00:00:02
+</pre>
+</body>
+</html>
